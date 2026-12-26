@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SharePlate — Surplus Food Donation Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-badge">SP</div>
+      <div>
+        <h1>SharePlate</h1>
+        <p class="subtitle">Surplus Food Bridge &bull; Donor &amp; NGO Two-Panel Prototype</p>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-pill">
+        <span class="stat-value" id="statMeals">0</span>
+        <span class="stat-label">Meals Rescued</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-value" id="statAvailable">0</span>
+        <span class="stat-label">Available Now</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-value" id="statClaimed">0</span>
+        <span class="stat-label">In Pickup</span>
+      </div>
+      <div class="stat-pill eco">
+        <span class="stat-value" id="statCo2">0 kg</span>
+        <span class="stat-label">CO&#8322; Prevented</span>
+      </div>
+      <button class="btn-ghost" id="resetDemoBtn" title="Reset sample data">Reset Demo</button>
+    </div>
+  </header>
+
+  <main class="split-layout">
+    <!-- PANEL 1: FOOD DONOR PANEL -->
+    <section class="panel donor-panel" aria-label="Food Donor Panel">
+      <div class="panel-header donor-header">
+        <div>
+          <span class="panel-tag">Panel 1</span>
+          <h2>Food Donor Portal</h2>
+          <p>Restaurants, Wedding Planners, Hotels, Supermarkets &amp; Hostels</p>
+        </div>
+      </div>
+
+      <form id="donorForm" class="card form-card">
+        <h3>Post Excess Food</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="donorType">Donor Category</label>
+            <select id="donorType" required>
+              <option value="Restaurant">Restaurant</option>
+              <option value="Wedding Planner">Wedding Planner</option>
+              <option value="Hotel">Hotel / Banquet</option>
+              <option value="Supermarket">Supermarket / Bakery</option>
+              <option value="Hostel / Canteen">Hostel / Canteen</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="donorName">Organization / Donor Name</label>
+            <input id="donorName" type="text" placeholder="e.g., Taj Palace Banquet" required />
+          </div>
+          <div class="field">
+            <label for="donorLocation">Pickup Area / Address</label>
+            <input id="donorLocation" type="text" placeholder="e.g., MP Nagar Zone 2, Bhopal" required />
+          </div>
+          <div class="field">
+            <label for="donorPhone">Contact Number</label>
+            <input id="donorPhone" type="tel" placeholder="e.g., +91 98765 43210" required />
+          </div>
+          <div class="field full">
+            <label for="foodItems">Food Items Description</label>
+            <input id="foodItems" type="text" placeholder="e.g., Veg Biryani, Dal Tadka, Paneer Curry &amp; Rotis" required />
+          </div>
+          <div class="field">
+            <label for="foodCategory">Food Type</label>
+            <select id="foodCategory" required>
+              <option value="Veg">Pure Veg</option>
+              <option value="Vegan">Vegan</option>
+              <option value="Non-Veg">Non-Veg</option>
+              <option value="Packaged">Packaged / Grocery</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="servings">Approx. Servings (Meals)</label>
+            <input id="servings" type="number" min="5" max="2000" value="40" required />
+          </div>
+          <div class="field">
+            <label for="ttlHours">Safe Pickup Window (TTL)</label>
+            <select id="ttlHours" required>
+              <option value="2">2 Hours (Hot Cooked)</option>
+              <option value="4" selected>4 Hours (Cooked)</option>
+              <option value="8">8 Hours (Chilled)</option>
+              <option value="24">24 Hours (Packaged)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="hygieneConfirm">Hygiene Check</label>
+            <div class="checkbox-wrap">
+              <input id="hygieneConfirm" type="checkbox" checked required />
+              <span>Freshly stored &amp; covered</span>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary donor-btn">+ Post Surplus Food</button>
+      </form>
+
+      <div class="list-section">
+        <div class="list-header">
+          <h3>My Posted Batches</h3>
+          <span class="count-badge" id="donorCount">0</span>
+        </div>
+        <div id="donorList" class="cards-stack"></div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: NGO / FOOD TAKER PANEL -->
+    <section class="panel ngo-panel" aria-label="NGO and Food Taker Panel">
+      <div class="panel-header ngo-header">
+        <div>
+          <span class="panel-tag ngo-tag">Panel 2</span>
+          <h2>NGO / Food Taker Portal</h2>
+          <p>NGOs, Orphanages, Old-Age Homes, Shelters &amp; Local Communities</p>
+        </div>
+      </div>
+
+      <div class="card profile-card">
+        <div class="form-grid">
+          <div class="field">
+            <label for="ngoSelect">Active Recipient Profile</label>
+            <select id="ngoSelect">
+              <option value="Hope Orphanage (Orphanage)">Hope Orphanage (Orphanage)</option>
+              <option value="Seva Bharati NGO (NGO)">Seva Bharati NGO (NGO)</option>
+              <option value="Aashray Night Shelter (Shelter)">Aashray Night Shelter (Shelter)</option>
+              <option value="Local Community Kitchen (Local)">Local Community Kitchen (Local)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ngoFilter">Filter Available Food</label>
+            <select id="ngoFilter">
+              <option value="ALL">All Categories</option>
+              <option value="Veg">Veg Only</option>
+              <option value="URGENT">Urgent (&lt; 3 hrs left)</option>
+              <option value="Packaged">Packaged / Grocery</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="list-section">
+        <div class="list-header">
+          <h3>Available Surplus Nearby</h3>
+          <span class="count-badge green" id="availableCount">0</span>
+        </div>
+        <div id="ngoAvailableList" class="cards-stack"></div>
+      </div>
+
+      <div class="list-section">
+        <div class="list-header">
+          <h3>My Claimed Pickups</h3>
+          <span class="count-badge blue" id="claimedCount">0</span>
+        </div>
+        <div id="ngoClaimedList" class="cards-stack"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
